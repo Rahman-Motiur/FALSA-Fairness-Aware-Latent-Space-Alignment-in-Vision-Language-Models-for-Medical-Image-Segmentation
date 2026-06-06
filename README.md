@@ -70,17 +70,6 @@ Run:
 python scripts/train_falsa.py --config configs/falsa_harvard_fairseg.yaml
 ```
 
-## Paper-to-Code Mapping
-
-| Paper component | Code |
-| --- | --- |
-| VLM embeddings `zI`, `zT` | `falsa/models/backbones.py` |
-| Demographic-Invariant Contrastive Learning | `falsa/training/contrastive.py` |
-| Adaptive Fairness Calibration | `falsa/models/adversarial.py` |
-| Gradient reversal layer | `GradientReversal` in `falsa/models/adversarial.py` |
-| Unified Cross-Attribute Fairness Loss | `falsa/training/unifair.py` |
-| Final objective `DICL + AFC + UniFair` | `falsa/training/objectives.py` |
-| ES-Dice, GSD, DI, RPG | `falsa/training/fairness_metrics.py` |
 
 ## Datasets
 
