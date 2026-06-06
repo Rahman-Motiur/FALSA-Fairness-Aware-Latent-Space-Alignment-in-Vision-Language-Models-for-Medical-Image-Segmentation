@@ -1,34 +1,47 @@
-# FALSA PyTorch
+# FALSA: Fairness-Aware Latent Space Alignment for Vision-Language Models
 
-PyTorch implementation of **FALSA: Fairness-Aware Latent Space Alignment for Vision-Language Models**.
+Official PyTorch implementation of:
 
-FALSA is a fairness-aware training framework for segmentation vision-language models. It adds three complementary components around a segmentation backbone:
+**FALSA: Fairness-Aware Latent Space Alignment in Vision-Language Models for Medical Image Segmentation**
 
-- **DICL**: Demographic-Invariant Contrastive Learning for image-text latent alignment.
-- **AFC**: Adaptive Fairness Calibration with gradient reversal and demographic adversaries.
-- **UniFairLoss**: Unified Cross-Attribute Fairness Loss for single and intersectional group fairness.
+Md Motiur Rahman, Smriti Bhatt, Miad Faezipour  
+Purdue University
 
-This repository is written as a clean research starter project. It includes a lightweight demo segmentation VLM so the training pipeline can run without SAM weights, while keeping adapter hooks for SAM/SAMed-style encoders.
+FALSA is a fairness-aware training framework for segmentation vision-language models. It improves demographic and intersectional fairness by aligning image-text latent spaces while preserving segmentation performance.
+
+## Key Components
+
+- **Demographic-Invariant Contrastive Learning (DICL)** aligns image-text embeddings based on semantic similarity rather than protected attributes.
+- **Adaptive Fairness Calibration (AFC)** uses adversarial demographic classifiers with gradient reversal to suppress demographic cues in visual and textual embeddings.
+- **Unified Cross-Attribute Fairness Loss (UniFairLoss)** reduces intra-group, cross-group, and intersectional performance disparities.
+
+## Framework
+
+<p align="center">
+  <img src="figures/FALSA.png" width="900">
+</p>
+
+The modules marked with `+` correspond to the fairness components introduced in this work.
 
 ## Repository Layout
 
 ```text
-falsa-pytorch/
+FALSA/
   falsa/
     data/              CSV dataset loader for image, mask, text, and attributes
     models/            Backbone interface, demo VLM, FALSA wrapper, AFC module
     training/          DICL, UniFairLoss, task losses, fairness metrics
     utils/             Reproducibility helpers
   configs/             Example experiment config
-  scripts/             Demo, training, and evaluation entry points
+  scripts/             Demo and training entry points
   tests/               Forward and loss tests
 ```
 
-## Install
+## Installation
 
 ```bash
-git clone https://github.com/<your-user>/falsa-pytorch.git
-cd falsa-pytorch
+git clone https://github.com/Rahman-Motiur/FALSA.git
+cd FALSA
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -42,7 +55,7 @@ python scripts/demo_falsa_forward.py
 
 The demo creates random images, masks, text token IDs, and demographic labels, then runs FALSA end to end.
 
-## Train
+## Training
 
 Prepare a CSV file:
 
@@ -69,6 +82,55 @@ python scripts/train_falsa.py --config configs/falsa_harvard_fairseg.yaml
 | Final objective `DICL + AFC + UniFair` | `falsa/training/objectives.py` |
 | ES-Dice, GSD, DI, RPG | `falsa/training/fairness_metrics.py` |
 
+## Datasets
+
+The paper evaluates FALSA on Harvard-FairSeg for optic cup and rim segmentation using image, mask, clinical text, and demographic metadata.
+
+Demographic attributes include:
+
+- gender
+- race
+- ethnicity
+- language
+
+## Evaluation Metrics
+
+Segmentation performance:
+
+- Dice coefficient
+- Intersection over Union (IoU)
+
+Fairness performance:
+
+- Equity-Scaled Dice (ES-Dice)
+- Equity-Scaled IoU (ES-IoU)
+- Group Standard Deviation (GSD)
+- Disparity Index (DI)
+- Relative Performance Gap (RPG)
+
 ## Notes
 
-The paper evaluates FALSA with SAM and SAMed. This repository provides a backbone interface so you can wrap those models when their checkpoints and preprocessing are available. The included `DemoVisionLanguageSegmenter` is intentionally small and exists for testing the FALSA training logic.
+The paper evaluates FALSA with SAM and SAMed. This repository provides a backbone interface so those models can be wrapped when checkpoints and preprocessing are available. The included `DemoVisionLanguageSegmenter` is intentionally small and exists for testing the FALSA training logic.
+
+## Citation
+
+```bibtex
+@article{rahman2026falsa,
+  title={FALSA: Fairness-Aware Latent Space Alignment in Vision-Language Models for Medical Image Segmentation},
+  author={Rahman, Md Motiur and Bhatt, Smriti and Faezipour, Miad},
+  journal={Submitted},
+  year={2026}
+}
+```
+
+## Contact
+
+Md Motiur Rahman  
+PhD Candidate, Electrical & Computer Engineering Technology  
+Purdue University  
+
+Email: rahma112@purdue.edu
+
+## License
+
+This project is released under the MIT License.
